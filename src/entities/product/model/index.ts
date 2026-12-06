@@ -1,1 +1,1 @@
-export { useShoppingCart } from "./state";
+export { useShoppingCart, type CountedProduct } from "./state";
