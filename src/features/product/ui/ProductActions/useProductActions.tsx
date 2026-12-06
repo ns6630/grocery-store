@@ -5,6 +5,7 @@ import {
 } from "@ant-design/icons";
 import { Button, Typography } from "antd";
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 import { model as productModel } from "entities/product";
 import { types } from "shared/api";
 
@@ -17,13 +18,20 @@ interface ProductActionsProps {
 export const useProductActions = ({
   product,
 }: ProductActionsProps): React.ReactNode[] => {
-  const { cart, incrementProduct, decrementProduct, removeProduct } =
-    productModel.useShoppingCart();
+  const { current, incrementProduct, decrementProduct, removeProduct } =
+    productModel.useShoppingCart(
+      useShallow((state) => ({
+        current: state.cart[product.id],
+        incrementProduct: state.incrementProduct,
+        decrementProduct: state.decrementProduct,
+        removeProduct: state.removeProduct,
+      })),
+    );
 
-  if (cart[product.id]) {
+  if (current) {
     return [
       <MinusSquareOutlined onClick={() => decrementProduct(product)} />,
-      <Text>{cart[product.id].count}</Text>,
+      <Text>{current.count}</Text>,
       <PlusSquareOutlined onClick={() => incrementProduct(product)} />,
       <CloseSquareOutlined onClick={() => removeProduct(product.id)} />,
     ];
