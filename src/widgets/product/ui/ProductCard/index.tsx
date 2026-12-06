@@ -1,4 +1,4 @@
-import { ProductActions } from "features/product";
+import { useProductActions } from "features/product";
 import { Product } from "entities/product";
 import { types, useCategoryBySearchParam } from "shared/api";
 
@@ -8,11 +8,12 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const category = useCategoryBySearchParam();
+  const actions = useProductActions({ product });
   return (
     <Product
       mockImg={category?.productPlaceholder}
       product={product}
-      renderActions={ProductActions}
+      actions={actions}
     />
   );
 }

@@ -31,7 +31,7 @@ export function CartPage() {
     return () => {
       clearTimeout(timerId);
     };
-  }, [isSuccess, navigate]);
+  }, [isSuccess, navigate, clearCart]);
 
   return (
     <div className="cart-page">
