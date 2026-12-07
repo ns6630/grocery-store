@@ -34,11 +34,16 @@ export const useCreateOrder = () => {
   return useMutation({
     mutationFn: createOrder,
     mutationKey: ["orders", "create"],
-    onSuccess: (newOrder) => {
+    onSuccess: () => {
       notification.success({
         message: `Заказ принят!`,
       });
-      return newOrder;
+    },
+    onError: (error) => {
+      notification.error({
+        message: "Не удалось оформить заказ",
+        description: error.message,
+      });
     },
   });
 };
