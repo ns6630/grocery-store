@@ -1,6 +1,6 @@
-import { BASE_URL } from "./constants.ts";
-import { Product } from "./types.ts";
-import { fakeNetwork } from "./utils.ts";
+import { BASE_URL } from "./constants";
+import { Product } from "./types";
+import { fakeNetwork } from "./utils";
 
 export const fetchProducts = async (
   categoryId?: number,
@@ -10,6 +10,8 @@ export const fetchProducts = async (
   }
   await fakeNetwork();
   const response = await fetch(`${BASE_URL}/products?category=${categoryId}`);
-  if (!response.ok) throw new Error("Не удалось получить список продуктов");
+  if (!response.ok) {
+    throw new Error("Не удалось получить список продуктов");
+  }
   return response.json();
 };

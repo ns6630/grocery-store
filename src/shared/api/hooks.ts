@@ -1,9 +1,9 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { App } from "antd";
 import { useSearchParams } from "react-router-dom";
-import { fetchCategories } from "./categories.ts";
-import { createOrder } from "./orders.ts";
-import { fetchProducts } from "./products.ts";
+import { fetchCategories } from "./categories";
+import { createOrder } from "./orders";
+import { fetchProducts } from "./products";
 
 export const useCategoriesQuery = () => {
   return useQuery({
