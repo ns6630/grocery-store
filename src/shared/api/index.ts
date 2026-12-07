@@ -1,15 +1,4 @@
-import {
-  useCategoriesQuery,
-  useProductsQuery,
-  useCategoryBySearchParam,
-  useCreateOrder,
-} from "./hooks";
+import { useCategoriesQuery, useProductsQuery, useCreateOrder } from "./hooks";
 import * as types from "./types";
 
-export {
-  useCategoriesQuery,
-  useProductsQuery,
-  useCategoryBySearchParam,
-  useCreateOrder,
-  types,
-};
+export { useCategoriesQuery, useProductsQuery, useCreateOrder, types };

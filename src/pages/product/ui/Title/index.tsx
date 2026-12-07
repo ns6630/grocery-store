@@ -1,5 +1,5 @@
 import { Typography } from "antd";
-import { useCategoryBySearchParam } from "shared/api";
+import { useCategoryBySearchParam } from "entities/category";
 import "./styles.scss";
 
 const { Title: AntTitle } = Typography;

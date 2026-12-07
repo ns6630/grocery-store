@@ -1,6 +1,7 @@
 import { App, Col, Row } from "antd";
 import { useEffect } from "react";
-import { useCategoryBySearchParam, useProductsQuery } from "shared/api";
+import { useCategoryBySearchParam } from "entities/category";
+import { useProductsQuery } from "shared/api";
 import { Spinner } from "shared/ui";
 import { ProductCard } from "../ProductCard";
 

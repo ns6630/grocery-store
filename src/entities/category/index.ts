@@ -1,0 +1,1 @@
+export { useCategoryBySearchParam } from "./model";

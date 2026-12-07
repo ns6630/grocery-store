@@ -1,6 +1,7 @@
 import { useProductActions } from "features/product";
+import { useCategoryBySearchParam } from "entities/category";
 import { Product } from "entities/product";
-import { types, useCategoryBySearchParam } from "shared/api";
+import { types } from "shared/api";
 
 interface ProductCardProps {
   product: types.Product;

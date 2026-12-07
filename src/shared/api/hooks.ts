@@ -1,6 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { App } from "antd";
-import { useSearchParams } from "react-router-dom";
 import { fetchCategories } from "./categories";
 import { createOrder } from "./orders";
 import { fetchProducts } from "./products";
@@ -19,13 +18,6 @@ export const useProductsQuery = (categoryId?: number) => {
     queryKey: ["products", categoryId],
     staleTime: 1000 * 60,
   });
-};
-
-export const useCategoryBySearchParam = () => {
-  const [params] = useSearchParams();
-  const { data: categories } = useCategoriesQuery();
-  const categoryId = params.get("category");
-  return categories?.find((category) => String(category.id) === categoryId);
 };
 
 export const useCreateOrder = () => {
