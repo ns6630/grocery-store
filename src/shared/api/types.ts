@@ -19,3 +19,7 @@ export interface Order {
   address: string;
   products: [number, number][];
 }
+
+export interface CreatedOrder extends Order {
+  id: number;
+}

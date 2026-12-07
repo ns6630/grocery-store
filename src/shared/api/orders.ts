@@ -1,8 +1,8 @@
 import { BASE_URL } from "./constants";
-import { Order } from "./types";
+import { CreatedOrder, Order } from "./types";
 import { fakeNetwork } from "./utils";
 
-export const createOrder = async (order: Order) => {
+export const createOrder = async (order: Order): Promise<CreatedOrder> => {
   await fakeNetwork();
   const response = await fetch(`${BASE_URL}/orders`, {
     method: "POST",
