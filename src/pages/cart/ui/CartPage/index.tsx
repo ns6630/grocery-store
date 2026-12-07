@@ -1,7 +1,7 @@
 import { Divider, Typography } from "antd";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useShallow } from "zustand/esm/react/shallow";
+import { useShallow } from "zustand/react/shallow";
 import { Cart } from "widgets/cart";
 import { CartForm } from "features/cart";
 import { model as productModel } from "entities/product";

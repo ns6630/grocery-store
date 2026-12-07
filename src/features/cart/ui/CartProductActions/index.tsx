@@ -4,7 +4,7 @@ import {
   PlusSquareOutlined,
 } from "@ant-design/icons";
 import { Button, Space } from "antd";
-import { useShallow } from "zustand/esm/react/shallow";
+import { useShallow } from "zustand/react/shallow";
 import { model as productModel } from "entities/product";
 import { types } from "shared/api";
 
