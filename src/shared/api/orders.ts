@@ -1,6 +1,6 @@
-import { BASE_URL } from "./constants.ts";
-import { Order } from "./types.ts";
-import { fakeNetwork } from "./utils.ts";
+import { BASE_URL } from "./constants";
+import { Order } from "./types";
+import { fakeNetwork } from "./utils";
 
 export const createOrder = async (order: Order) => {
   await fakeNetwork();
@@ -11,5 +11,8 @@ export const createOrder = async (order: Order) => {
       "Content-Type": "application/json",
     },
   });
+  if (!response.ok) {
+    throw new Error(`Не удалось создать заказ (${response.status})`);
+  }
   return response.json();
 };
