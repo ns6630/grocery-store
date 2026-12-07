@@ -1,6 +1,6 @@
-import { BASE_URL } from "./constants.ts";
-import { Category } from "./types.ts";
-import { fakeNetwork } from "./utils.ts";
+import { BASE_URL } from "./constants";
+import { type Category } from "./types";
+import { fakeNetwork } from "./utils";
 
 export const fetchCategories = async (): Promise<Category[]> => {
   await fakeNetwork();

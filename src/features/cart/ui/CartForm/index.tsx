@@ -1,6 +1,6 @@
 import { Button, Flex, Form, Input } from "antd";
 import { model as productModel } from "entities/product";
-import { Order } from "shared/api/types.ts";
+import { type Order } from "shared/api/types";
 import "./styles.scss";
 
 const { TextArea } = Input;

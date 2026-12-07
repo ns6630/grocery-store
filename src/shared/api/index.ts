@@ -3,8 +3,8 @@ import {
   useProductsQuery,
   useCategoryBySearchParam,
   useCreateOrder,
-} from "./hooks.ts";
-import * as types from "./types.ts";
+} from "./hooks";
+import * as types from "./types";
 
 export {
   useCategoriesQuery,
