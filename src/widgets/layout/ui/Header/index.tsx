@@ -1,5 +1,5 @@
 import { App, Layout as AntLayout, Menu, MenuProps } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useCategoriesQuery } from "shared/api";
 import { Spinner } from "shared/ui";
@@ -14,6 +14,12 @@ export function Header() {
   const { data, error, isLoading } = useCategoriesQuery();
   const { notification } = App.useApp();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (error) {
+      notification.error({ message: error.message });
+    }
+  }, [error, notification]);
 
   const categoryItems =
     data?.map((category) => ({
@@ -37,10 +43,6 @@ export function Header() {
     setPageKey(e.key);
     navigate(e.key);
   };
-
-  if (error) {
-    notification.error({ message: error.message });
-  }
 
   return (
     <AntHeader className="layout-header">
