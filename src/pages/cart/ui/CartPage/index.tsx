@@ -27,7 +27,7 @@ export function CartPage() {
 
   useEffect(() => {
     const redirectToHome = () => navigate("/");
-    let timerId: number | undefined;
+    let timerId: ReturnType<typeof setTimeout> | undefined;
     if (isSuccess) {
       clearCart();
       timerId = setTimeout(() => {
