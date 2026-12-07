@@ -17,23 +17,27 @@ export function CartPage() {
       clearCart: state.clearCart,
     })),
   );
+
   const {
     data: order,
     isSuccess,
     isPending,
     mutate: create,
   } = useCreateOrder();
+
   const navigate = useNavigate();
 
   useEffect(() => {
-    const redirectToHome = () => navigate("/");
-    let timerId: ReturnType<typeof setTimeout> | undefined;
-    if (isSuccess) {
-      clearCart();
-      timerId = setTimeout(() => {
-        redirectToHome();
-      }, 7000);
+    if (!isSuccess) {
+      return;
     }
+
+    clearCart();
+
+    const timerId = setTimeout(() => {
+      navigate("/");
+    }, 7000);
+
     return () => {
       clearTimeout(timerId);
     };
