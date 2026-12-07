@@ -9,7 +9,7 @@ const { Title: AntTitle } = Typography;
 
 export function Cart() {
   const { data: categories } = useCategoriesQuery();
-  const { cart } = productModel.useShoppingCart();
+  const cart = productModel.useShoppingCart((state) => state.cart);
   const tableData: productModel.CountedProduct[] = Object.values(cart);
   const check = tableData.reduce(
     (summ, { price, count }) => summ + price * count,

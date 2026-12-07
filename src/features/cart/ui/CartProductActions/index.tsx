@@ -4,6 +4,7 @@ import {
   PlusSquareOutlined,
 } from "@ant-design/icons";
 import { Button, Space } from "antd";
+import { useShallow } from "zustand/esm/react/shallow";
 import { model as productModel } from "entities/product";
 import { types } from "shared/api";
 
@@ -13,7 +14,13 @@ interface CartProductActionsProps {
 
 export function CartProductActions({ product }: CartProductActionsProps) {
   const { incrementProduct, decrementProduct, removeProduct } =
-    productModel.useShoppingCart();
+    productModel.useShoppingCart(
+      useShallow((state) => ({
+        incrementProduct: state.incrementProduct,
+        decrementProduct: state.decrementProduct,
+        removeProduct: state.removeProduct,
+      })),
+    );
 
   return (
     <Space size="middle">

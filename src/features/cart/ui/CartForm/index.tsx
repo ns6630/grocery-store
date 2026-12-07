@@ -18,7 +18,7 @@ interface CartFormProps {
 }
 
 export function CartForm({ isSubmitDisabled, create }: CartFormProps) {
-  const { cart } = productModel.useShoppingCart();
+  const cart = productModel.useShoppingCart((state) => state.cart);
   const selectedProducts: [number, number][] = Object.values(cart).map(
     ({ id, count }) => [id, count],
   );

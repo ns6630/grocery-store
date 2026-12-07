@@ -1,6 +1,7 @@
 import { Divider, Typography } from "antd";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useShallow } from "zustand/esm/react/shallow";
 import { Cart } from "widgets/cart";
 import { CartForm } from "features/cart";
 import { model as productModel } from "entities/product";
@@ -10,7 +11,12 @@ import "./styles.scss";
 const { Title: AntTitle } = Typography;
 
 export function CartPage() {
-  const { cart, clearCart } = productModel.useShoppingCart();
+  const { cart, clearCart } = productModel.useShoppingCart(
+    useShallow((state) => ({
+      cart: state.cart,
+      clearCart: state.clearCart,
+    })),
+  );
   const {
     data: order,
     isSuccess,
