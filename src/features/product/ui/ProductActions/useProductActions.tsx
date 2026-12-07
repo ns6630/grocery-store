@@ -30,14 +30,35 @@ export const useProductActions = ({
 
   if (current) {
     return [
-      <MinusSquareOutlined onClick={() => decrementProduct(product)} />,
-      <Text>{current.count}</Text>,
-      <PlusSquareOutlined onClick={() => incrementProduct(product)} />,
-      <CloseSquareOutlined onClick={() => removeProduct(product.id)} />,
+      <Button
+        key={"decrement"}
+        type="text"
+        size="small"
+        aria-label={`Уменьшить количество ${product.name}`}
+        icon={<MinusSquareOutlined />}
+        onClick={() => decrementProduct(product)}
+      />,
+      <Text key={"count"}>{current.count}</Text>,
+      <Button
+        key={"increment"}
+        type="text"
+        size="small"
+        aria-label={`Увеличить количество ${product.name}`}
+        icon={<PlusSquareOutlined />}
+        onClick={() => incrementProduct(product)}
+      />,
+      <Button
+        key={"remove"}
+        type="text"
+        size="small"
+        aria-label={`Удалить ${product.name} из корзины`}
+        icon={<CloseSquareOutlined />}
+        onClick={() => removeProduct(product.id)}
+      />,
     ];
   }
   return [
-    <Button onClick={() => incrementProduct(product)} size="small">
+    <Button key={"add"} onClick={() => incrementProduct(product)} size="small">
       В корзину
     </Button>,
   ];
