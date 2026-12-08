@@ -3,9 +3,8 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 import { Cart } from "widgets/cart";
-import { CartForm } from "features/cart";
+import { CartForm, useCreateOrder } from "features/cart";
 import { model as productModel } from "entities/product";
-import { useCreateOrder } from "shared/api";
 import "./styles.scss";
 
 const { Title: AntTitle } = Typography;

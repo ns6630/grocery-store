@@ -1,8 +1,12 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { App } from "antd";
+import {
+  useMutation,
+  UseMutationOptions,
+  useQuery,
+} from "@tanstack/react-query";
 import { fetchCategories } from "./categories";
 import { createOrder } from "./orders";
 import { fetchProducts } from "./products";
+import { CreatedOrder, Order } from "./types";
 
 export const useCategoriesQuery = () => {
   return useQuery({
@@ -20,22 +24,17 @@ export const useProductsQuery = (categoryId?: number) => {
   });
 };
 
-export const useCreateOrder = () => {
-  const { notification } = App.useApp();
+type CreateOrderMutationOptions = Pick<
+  UseMutationOptions<CreatedOrder, Error, Order>,
+  "onSuccess" | "onError"
+>;
 
+export const useCreateOrderMutation = (
+  options?: CreateOrderMutationOptions,
+) => {
   return useMutation({
     mutationFn: createOrder,
     mutationKey: ["orders", "create"],
-    onSuccess: () => {
-      notification.success({
-        message: `Заказ принят!`,
-      });
-    },
-    onError: (error) => {
-      notification.error({
-        message: "Не удалось оформить заказ",
-        description: error.message,
-      });
-    },
+    ...options,
   });
 };
