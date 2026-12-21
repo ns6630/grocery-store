@@ -45,6 +45,7 @@ export function Cart() {
     <div className="cart-widget">
       <Table<cartModel.CountedProduct>
         rowKey="id"
+        scroll={{ x: 720 }}
         columns={columns}
         dataSource={tableData}
       />

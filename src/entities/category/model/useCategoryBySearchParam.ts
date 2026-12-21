@@ -3,7 +3,15 @@ import { useCategoriesQuery } from "shared/api";
 
 export const useCategoryBySearchParam = () => {
   const [params] = useSearchParams();
-  const { data: categories } = useCategoriesQuery();
+  const {
+    data: categories,
+    isPending,
+    isLoadingError,
+    refetch,
+  } = useCategoriesQuery();
   const categoryId = params.get("category");
-  return categories?.find((category) => String(category.id) === categoryId);
+  const category = categories?.find(
+    (category) => String(category.id) === categoryId,
+  );
+  return { category, isPending, isLoadingError, refetch };
 };

@@ -1,22 +1,13 @@
-import { App, Layout as AntLayout, Menu, MenuProps } from "antd";
-import { useEffect } from "react";
+import { Layout as AntLayout, Menu, MenuProps } from "antd";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useCategoriesQuery } from "shared/api";
-import { Spinner } from "shared/ui";
 
 const { Header: AntHeader } = AntLayout;
 
 export function Header() {
   const location = useLocation();
-  const { data, error, isLoading } = useCategoriesQuery();
-  const { notification } = App.useApp();
+  const { data } = useCategoriesQuery();
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (error) {
-      notification.error({ message: error.message });
-    }
-  }, [error, notification]);
 
   const categoryItems =
     data?.map((category) => ({
@@ -42,17 +33,14 @@ export function Header() {
 
   return (
     <AntHeader className="layout-header">
-      {isLoading && <Spinner />}
-      {data && (
-        <Menu
-          className="layout-header__menu"
-          theme="dark"
-          items={menuItems}
-          mode="horizontal"
-          selectedKeys={[`${location.pathname}${location.search}`]}
-          onClick={changePageHandler}
-        />
-      )}
+      <Menu
+        className="layout-header__menu"
+        theme="dark"
+        items={menuItems}
+        mode="horizontal"
+        selectedKeys={[`${location.pathname}${location.search}`]}
+        onClick={changePageHandler}
+      />
     </AntHeader>
   );
 }

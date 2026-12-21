@@ -1,6 +1,6 @@
 import { Button, Flex, Form, Input } from "antd";
 import { model as cartModel } from "entities/cart";
-import { type Order } from "shared/api/types";
+import type { types } from "shared/api";
 import "./styles.scss";
 
 const { TextArea } = Input;
@@ -14,7 +14,7 @@ interface CartFormDataType {
 interface CartFormProps {
   isSubmitDisabled: boolean;
 
-  create(order: Order): void;
+  create(order: types.Order): void;
 }
 
 export function CartForm({ isSubmitDisabled, create }: CartFormProps) {
