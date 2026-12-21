@@ -1,5 +1,5 @@
 import { BASE_URL } from "./constants";
-import { CreatedOrder, Order } from "./types";
+import type { CreatedOrder, Order } from "./types";
 import { fakeNetwork } from "./utils";
 
 export const createOrder = async (order: Order): Promise<CreatedOrder> => {

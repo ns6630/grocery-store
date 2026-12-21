@@ -1,11 +1,11 @@
 import { BASE_URL } from "./constants";
-import { Product } from "./types";
+import { type Product } from "./types";
 import { fakeNetwork } from "./utils";
 
 export const fetchProducts = async (
   categoryId?: number,
 ): Promise<Product[]> => {
-  if (!categoryId) {
+  if (categoryId === undefined) {
     return [];
   }
   await fakeNetwork();
