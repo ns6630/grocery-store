@@ -1,9 +1,11 @@
 import {
+  useIsMutating,
   useMutation,
   UseMutationOptions,
   useQuery,
 } from "@tanstack/react-query";
 import { fetchCategories } from "./categories";
+import { CREATE_ORDER_MUTATION_KEY } from "./constants";
 import { createOrder } from "./orders";
 import { fetchProducts } from "./products";
 import { CreatedOrder, Order } from "./types";
@@ -34,7 +36,16 @@ export const useCreateOrderMutation = (
 ) => {
   return useMutation({
     mutationFn: createOrder,
-    mutationKey: ["orders", "create"],
+    mutationKey: CREATE_ORDER_MUTATION_KEY,
     ...options,
   });
+};
+
+export const useIsCreatingOrder = (): boolean => {
+  return (
+    useIsMutating({
+      mutationKey: CREATE_ORDER_MUTATION_KEY,
+      exact: true,
+    }) > 0
+  );
 };

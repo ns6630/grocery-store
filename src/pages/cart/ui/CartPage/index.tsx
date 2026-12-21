@@ -1,28 +1,20 @@
 import { Divider, Typography } from "antd";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useShallow } from "zustand/react/shallow";
 import { Cart } from "widgets/cart";
 import { CartForm, useCreateOrder } from "features/cart";
 import { model as cartModel } from "entities/cart";
+import { useIsCreatingOrder } from "shared/api";
 import "./styles.scss";
 
 const { Title: AntTitle } = Typography;
 
 export function CartPage() {
-  const { cart, clearCart } = cartModel.useShoppingCart(
-    useShallow((state) => ({
-      cart: state.cart,
-      clearCart: state.clearCart,
-    })),
-  );
+  const cart = cartModel.useShoppingCart((state) => state.cart);
 
-  const {
-    data: order,
-    isSuccess,
-    isPending,
-    mutate: create,
-  } = useCreateOrder();
+  const { data: order, isSuccess, mutate: create } = useCreateOrder();
+
+  const isCreatingOrder = useIsCreatingOrder();
 
   const navigate = useNavigate();
 
@@ -31,8 +23,6 @@ export function CartPage() {
       return;
     }
 
-    clearCart();
-
     const timerId = setTimeout(() => {
       navigate("/");
     }, 7000);
@@ -40,7 +30,7 @@ export function CartPage() {
     return () => {
       clearTimeout(timerId);
     };
-  }, [isSuccess, navigate, clearCart]);
+  }, [isSuccess, navigate]);
 
   return (
     <div className="cart-page">
@@ -57,7 +47,7 @@ export function CartPage() {
           {Object.keys(cart).length > 0 && (
             <CartForm
               create={create}
-              isSubmitDisabled={isSuccess || isPending}
+              isSubmitDisabled={isSuccess || isCreatingOrder}
             />
           )}
         </>

@@ -1,13 +1,13 @@
 import {
+  CloseSquareOutlined,
   MinusSquareOutlined,
   PlusSquareOutlined,
-  CloseSquareOutlined,
 } from "@ant-design/icons";
 import { Button, Typography } from "antd";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
 import { model as cartModel } from "entities/cart";
-import { types } from "shared/api";
+import { types, useIsCreatingOrder } from "shared/api";
 
 const { Text } = Typography;
 
@@ -28,6 +28,8 @@ export const useProductActions = ({
       })),
     );
 
+  const isCreatingOrder = useIsCreatingOrder();
+
   if (current) {
     return [
       <Button
@@ -35,6 +37,7 @@ export const useProductActions = ({
         type="text"
         size="small"
         aria-label={`Уменьшить количество ${product.name}`}
+        disabled={isCreatingOrder}
         icon={<MinusSquareOutlined />}
         onClick={() => decrementProduct(product)}
       />,
@@ -44,6 +47,7 @@ export const useProductActions = ({
         type="text"
         size="small"
         aria-label={`Увеличить количество ${product.name}`}
+        disabled={isCreatingOrder}
         icon={<PlusSquareOutlined />}
         onClick={() => incrementProduct(product)}
       />,
@@ -52,13 +56,19 @@ export const useProductActions = ({
         type="text"
         size="small"
         aria-label={`Удалить ${product.name} из корзины`}
+        disabled={isCreatingOrder}
         icon={<CloseSquareOutlined />}
         onClick={() => removeProduct(product.id)}
       />,
     ];
   }
   return [
-    <Button key={"add"} onClick={() => incrementProduct(product)} size="small">
+    <Button
+      key={"add"}
+      disabled={isCreatingOrder}
+      onClick={() => incrementProduct(product)}
+      size="small"
+    >
       В корзину
     </Button>,
   ];
