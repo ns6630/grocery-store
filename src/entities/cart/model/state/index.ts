@@ -3,7 +3,7 @@ import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 import { types } from "shared/api";
 
-interface CountedProduct extends types.Product {
+export interface CountedProduct extends types.Product {
   count: number;
 }
 

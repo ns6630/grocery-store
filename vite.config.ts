@@ -1,8 +1,14 @@
-import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import tsconfigPaths from "vite-tsconfig-paths";
+import checker from "vite-plugin-checker";
+import { defineConfig } from "vitest/config";
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [tsconfigPaths(), react()],
+  plugins: [react(), checker({ typescript: true })],
+  resolve: {
+    tsconfigPaths: true,
+  },
+  test: {
+    environment: "node",
+    setupFiles: ["./src/test/setup.ts"],
+  },
 });

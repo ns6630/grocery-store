@@ -13,7 +13,7 @@ export function Layout() {
         <Outlet />
       </Content>
       <Footer className="layout-footer">
-        Grocery Store ©2023 Created by ns6630
+        Grocery Store © 2023–{new Date().getFullYear()} Created by ns6630
       </Footer>
     </AntLayout>
   );

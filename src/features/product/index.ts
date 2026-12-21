@@ -1,1 +1,1 @@
-export { ProductActions } from "./ui";
+export { useProductActions } from "./ui";

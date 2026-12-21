@@ -1,4 +1,3 @@
-// eslint-disable-next-line @conarti/feature-sliced/public-api
 import "dayjs/locale/ru";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import {

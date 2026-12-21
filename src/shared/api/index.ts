@@ -1,15 +1,15 @@
 import {
   useCategoriesQuery,
   useProductsQuery,
-  useCategoryBySearchParam,
-  useCreateOrder,
-} from "./hooks.ts";
-import * as types from "./types.ts";
+  useCreateOrderMutation,
+  useIsCreatingOrder,
+} from "./hooks";
+import * as types from "./types";
 
 export {
   useCategoriesQuery,
   useProductsQuery,
-  useCategoryBySearchParam,
-  useCreateOrder,
+  useCreateOrderMutation,
+  useIsCreatingOrder,
   types,
 };

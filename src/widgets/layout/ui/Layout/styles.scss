@@ -22,7 +22,15 @@ body {
   }
 
   &-content {
+    min-width: 0;
     padding: 0 50px;
+  }
+
+  @media (max-width: 767px) {
+    &-header,
+    &-content {
+      padding-inline: 16px;
+    }
   }
 
   &-footer {

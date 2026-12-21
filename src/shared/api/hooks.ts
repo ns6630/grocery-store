@@ -1,9 +1,14 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { App } from "antd";
-import { useSearchParams } from "react-router-dom";
-import { fetchCategories } from "./categories.ts";
-import { createOrder } from "./orders.ts";
-import { fetchProducts } from "./products.ts";
+import {
+  useIsMutating,
+  useMutation,
+  UseMutationOptions,
+  useQuery,
+} from "@tanstack/react-query";
+import { fetchCategories } from "./categories";
+import { CREATE_ORDER_MUTATION_KEY } from "./constants";
+import { createOrder } from "./orders";
+import { fetchProducts } from "./products";
+import { CreatedOrder, Order } from "./types";
 
 export const useCategoriesQuery = () => {
   return useQuery({
@@ -21,24 +26,26 @@ export const useProductsQuery = (categoryId?: number) => {
   });
 };
 
-export const useCategoryBySearchParam = () => {
-  const [params] = useSearchParams();
-  const { data: categories } = useCategoriesQuery();
-  const categoryId = params.get("category");
-  return categories?.find((category) => String(category.id) === categoryId);
-};
+type CreateOrderMutationOptions = Pick<
+  UseMutationOptions<CreatedOrder, Error, Order>,
+  "onSuccess" | "onError"
+>;
 
-export const useCreateOrder = () => {
-  const { notification } = App.useApp();
-
+export const useCreateOrderMutation = (
+  options?: CreateOrderMutationOptions,
+) => {
   return useMutation({
     mutationFn: createOrder,
-    mutationKey: ["orders", "create"],
-    onSuccess: (newOrder) => {
-      notification.success({
-        message: `Заказ принят!`,
-      });
-      return newOrder;
-    },
+    mutationKey: CREATE_ORDER_MUTATION_KEY,
+    ...options,
   });
+};
+
+export const useIsCreatingOrder = (): boolean => {
+  return (
+    useIsMutating({
+      mutationKey: CREATE_ORDER_MUTATION_KEY,
+      exact: true,
+    }) > 0
+  );
 };
