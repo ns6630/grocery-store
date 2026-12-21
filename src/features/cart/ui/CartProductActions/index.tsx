@@ -5,7 +5,7 @@ import {
 } from "@ant-design/icons";
 import { Button, Space } from "antd";
 import { useShallow } from "zustand/react/shallow";
-import { model as productModel } from "entities/product";
+import { model as cartModel } from "entities/cart";
 import { types } from "shared/api";
 
 interface CartProductActionsProps {
@@ -14,7 +14,7 @@ interface CartProductActionsProps {
 
 export function CartProductActions({ product }: CartProductActionsProps) {
   const { incrementProduct, decrementProduct, removeProduct } =
-    productModel.useShoppingCart(
+    cartModel.useShoppingCart(
       useShallow((state) => ({
         incrementProduct: state.incrementProduct,
         decrementProduct: state.decrementProduct,

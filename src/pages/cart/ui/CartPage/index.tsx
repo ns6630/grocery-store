@@ -4,13 +4,13 @@ import { useNavigate } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 import { Cart } from "widgets/cart";
 import { CartForm, useCreateOrder } from "features/cart";
-import { model as productModel } from "entities/product";
+import { model as cartModel } from "entities/cart";
 import "./styles.scss";
 
 const { Title: AntTitle } = Typography;
 
 export function CartPage() {
-  const { cart, clearCart } = productModel.useShoppingCart(
+  const { cart, clearCart } = cartModel.useShoppingCart(
     useShallow((state) => ({
       cart: state.cart,
       clearCart: state.clearCart,

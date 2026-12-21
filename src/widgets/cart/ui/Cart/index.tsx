@@ -1,20 +1,20 @@
 import { Table, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { CartProductActions } from "features/cart";
-import { model as productModel } from "entities/product";
+import { model as cartModel } from "entities/cart";
 import "./styles.scss";
 
 const { Title: AntTitle } = Typography;
 
 export function Cart() {
-  const cart = productModel.useShoppingCart((state) => state.cart);
-  const tableData: productModel.CountedProduct[] = Object.values(cart);
+  const cart = cartModel.useShoppingCart((state) => state.cart);
+  const tableData: cartModel.CountedProduct[] = Object.values(cart);
   const check = tableData.reduce(
     (summ, { price, count }) => summ + price * count,
     0,
   );
 
-  const columns: ColumnsType<productModel.CountedProduct> = [
+  const columns: ColumnsType<cartModel.CountedProduct> = [
     {
       title: "Наименование товара",
       dataIndex: "name",
@@ -43,7 +43,7 @@ export function Cart() {
 
   return (
     <div className="cart-widget">
-      <Table<productModel.CountedProduct>
+      <Table<cartModel.CountedProduct>
         rowKey="id"
         columns={columns}
         dataSource={tableData}

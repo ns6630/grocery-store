@@ -1,5 +1,5 @@
 import { Button, Flex, Form, Input } from "antd";
-import { model as productModel } from "entities/product";
+import { model as cartModel } from "entities/cart";
 import { type Order } from "shared/api/types";
 import "./styles.scss";
 
@@ -18,7 +18,7 @@ interface CartFormProps {
 }
 
 export function CartForm({ isSubmitDisabled, create }: CartFormProps) {
-  const cart = productModel.useShoppingCart((state) => state.cart);
+  const cart = cartModel.useShoppingCart((state) => state.cart);
   const selectedProducts: [number, number][] = Object.values(cart).map(
     ({ id, count }) => [id, count],
   );
